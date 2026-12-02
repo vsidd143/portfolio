@@ -1,0 +1,66 @@
+@use '../../styles/tokens' as *;
+
+.cursorLayer {
+  display: none;
+
+  @include hover-fine {
+    display: block;
+  }
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-text-inverse);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 150;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 244, 241, 0.85);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 149;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo),
+    background-color 0.25s ease;
+  will-change: transform;
+
+  &.hover {
+    width: 52px;
+    height: 52px;
+    background-color: rgba(240, 244, 241, 0.14);
+  }
+
+  &.view {
+    width: 74px;
+    height: 74px;
+    background-color: var(--color-text-inverse);
+    color: var(--color-bg-dark);
+    mix-blend-mode: normal;
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}

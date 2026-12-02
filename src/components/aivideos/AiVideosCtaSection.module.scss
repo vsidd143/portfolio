@@ -1,0 +1,124 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  color: #111113;
+  padding-block: clamp(6rem, 13vw, 11.5rem);
+  border-bottom: 1px solid rgba(17, 17, 19, 0.08);
+  overflow: hidden;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.35rem, 6.2vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #111113;
+  margin: 0;
+  max-width: 18ch;
+}
+
+.line {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  will-change: opacity;
+}
+
+.supporting {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.35vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: #28282b;
+  max-width: 36rem;
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0;
+}
+
+.subword {
+  display: inline-block;
+  will-change: opacity;
+}
+
+.ctaWrap {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 19, 0.24);
+  background-color: rgba(17, 17, 19, 0.03);
+  color: #111113;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include hover-fine {
+    &:hover {
+      background-color: #111113;
+      border-color: #111113;
+      color: #ffffff;
+      transform: translateY(-1px);
+
+      .arrow {
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #111113;
+    outline-offset: 4px;
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@include reduced-motion {
+  .word,
+  .subword {
+    opacity: 1 !important;
+  }
+
+  .ctaButton,
+  .arrow {
+    transition: none;
+  }
+}

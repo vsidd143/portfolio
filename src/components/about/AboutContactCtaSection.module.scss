@@ -1,0 +1,70 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  background-color: var(--color-bg, #f0f4f1);
+  color: var(--color-text, #28282b);
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+  border-top: 1px solid rgba(40, 40, 43, 0.1);
+  text-align: center;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.15rem, 5.2vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-width: 48rem;
+  margin: 0;
+}
+
+.supporting {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--color-text-muted, #5e6260);
+  max-width: 34rem;
+  margin: 0;
+}
+
+.ctaWrap {
+  margin-top: 0.5rem;
+}
+
+.ctaBtn {
+  min-height: 48px;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  border: 0;
+  background-color: var(--color-bg-dark, #28282b);
+  color: var(--color-text-inverse, #f0f4f1);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-out-expo), opacity 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    opacity: 0.92;
+  }
+}

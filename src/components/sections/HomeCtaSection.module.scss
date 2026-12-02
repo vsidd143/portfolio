@@ -1,0 +1,119 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-block: clamp(6rem, 13vw, 11.5rem);
+  overflow: hidden;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 6.4vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.line {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.supporting {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.3vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--color-text-muted);
+  max-width: 34rem;
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
+}
+
+.subword {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.ctaWrap {
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(40, 40, 43, 0.22);
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @include hover-fine {
+    &:hover {
+      background-color: var(--color-bg-dark);
+      border-color: var(--color-bg-dark);
+      color: var(--color-text-inverse);
+      transform: translateY(-1px);
+
+      .arrow {
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 0.98rem;
+  line-height: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@include reduced-motion {
+  .word,
+  .subword,
+  .ctaWrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ctaButton,
+  .arrow {
+    transition: none;
+  }
+}

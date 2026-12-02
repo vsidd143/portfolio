@@ -1,0 +1,323 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  background-color: #0e0e11;
+  color: #f0f4f1;
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid rgba(240, 244, 241, 0.12);
+
+  @include respond-up($bp-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+}
+
+.sectionHeading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.sectionSubheading {
+  max-width: 28rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+  color: rgba(240, 244, 241, 0.7);
+  margin: 0;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+}
+
+.leftPanel {
+  @include respond-up($bp-lg) {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.showcaseCard {
+  border-radius: 20px;
+  border: 1px solid rgba(240, 244, 241, 0.14);
+  background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.08) 0%, #151519 68%);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.showcaseTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(240, 244, 241, 0.1);
+  padding-bottom: 0.75rem;
+}
+
+.showcaseNum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 0.9;
+  color: #f0f4f1;
+}
+
+.showcaseCount {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 244, 241, 0.62);
+}
+
+.canvasWrap {
+  position: relative;
+  width: 100%;
+  height: clamp(14rem, 28vw, 21rem);
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, #0b0b0e 75%);
+}
+
+.staticFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 5rem;
+  color: rgba(240, 244, 241, 0.25);
+}
+
+.showcaseMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.showcaseShort {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(240, 244, 241, 0.56);
+}
+
+.showcaseTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.showcaseDesc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(240, 244, 241, 0.72);
+  margin: 0;
+}
+
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoryBlock {
+  border-bottom: 1px solid rgba(240, 244, 241, 0.12);
+  transition: border-color 0.3s ease;
+
+  &:first-child {
+    border-top: 1px solid rgba(240, 244, 241, 0.12);
+  }
+}
+
+.categoryBlockActive {
+  border-bottom-color: rgba(240, 244, 241, 0.36);
+}
+
+.categoryTrigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: clamp(1.2rem, 2.4vw, 1.75rem) 0.25rem;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  color: rgba(240, 244, 241, 0.64);
+  cursor: pointer;
+  transition: color 0.28s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #ffffff;
+
+    .catUnderline {
+      transform: scaleX(1);
+    }
+
+    .catArrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.categoryBlockActive .categoryTrigger {
+  color: #ffffff;
+
+  .catNum {
+    color: #ffffff;
+  }
+
+  .catUnderline {
+    transform: scaleX(1);
+  }
+}
+
+.catNum {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: rgba(240, 244, 241, 0.45);
+  transition: color 0.28s ease;
+}
+
+.catTitleWrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.catTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.catUnderline {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  margin-top: 4px;
+  background-color: rgba(240, 244, 241, 0.8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.catArrow {
+  font-size: 1.25rem;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.catArrowOpen {
+  transform: rotate(90deg);
+}
+
+.accordionPanel {
+  padding: 0 0 clamp(1.5rem, 3vw, 2.25rem) clamp(0rem, 3.3rem, 3.3rem);
+}
+
+.catSubtitle {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(240, 244, 241, 0.68);
+  margin: 0 0 1.1rem;
+  max-width: 38rem;
+}
+
+.serviceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+
+  @media (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
+  }
+}
+
+.serviceItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(240, 244, 241, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.28s var(--ease-out-expo);
+
+  &:hover {
+    border-color: rgba(240, 244, 241, 0.32);
+    background-color: rgba(255, 255, 255, 0.07);
+    transform: translateX(4px);
+
+    .serviceArrow {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.serviceIdx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(240, 244, 241, 0.45);
+  flex-shrink: 0;
+}
+
+.serviceName {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: rgba(240, 244, 241, 0.92);
+  flex: 1;
+}
+
+.serviceArrow {
+  font-size: 0.82rem;
+  opacity: 0.3;
+  color: #f0f4f1;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}

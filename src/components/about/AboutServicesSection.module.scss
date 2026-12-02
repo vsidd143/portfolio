@@ -1,0 +1,201 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  background-color: #111114;
+  color: var(--color-text-inverse, #f0f4f1);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  border-top: 1px solid rgba(240, 244, 241, 0.08);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted-inverse, #a3a8a5);
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 8.5vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.interactiveGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+
+  @include respond-up($bp-lg) {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+}
+
+.categoryBtn {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  text-align: left;
+  padding: clamp(1.35rem, 2.5vw, 2rem) 0.5rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(240, 244, 241, 0.12);
+  color: rgba(240, 244, 241, 0.52);
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease, padding-left 0.35s var(--ease-out-expo);
+
+  &:first-child {
+    border-top: 1px solid rgba(240, 244, 241, 0.12);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: rgba(240, 244, 241, 0.9);
+  }
+}
+
+.categoryBtnActive {
+  color: #ffffff;
+  border-bottom-color: rgba(240, 244, 241, 0.42);
+  padding-left: 1rem;
+
+  .catNumber {
+    color: #ffffff;
+  }
+
+  .catArrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.catNumber {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: rgba(240, 244, 241, 0.45);
+  transition: color 0.3s ease;
+}
+
+.catTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.catArrow {
+  font-size: 1.35rem;
+  opacity: 0.35;
+  transform: translateX(-8px);
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.3s ease;
+}
+
+.stage {
+  border-radius: 20px;
+  border: 1px solid rgba(240, 244, 241, 0.14);
+  background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.07) 0%, #17171b 65%);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 22rem;
+}
+
+.stageTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(240, 244, 241, 0.1);
+  padding-bottom: 1rem;
+}
+
+.ghostNumber {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+  line-height: 0.9;
+  color: rgba(240, 244, 241, 0.9);
+}
+
+.stageBadge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted-inverse, #a3a8a5);
+}
+
+.stageDescription {
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(240, 244, 241, 0.84);
+  margin: 0;
+}
+
+.itemGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+
+  @media (min-width: 520px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.itemPill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(240, 244, 241, 0.1);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: rgba(240, 244, 241, 0.92);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    border-color: rgba(240, 244, 241, 0.28);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.itemDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(240, 244, 241, 0.65);
+  flex-shrink: 0;
+}

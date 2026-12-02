@@ -1,0 +1,89 @@
+@use '../../styles/tokens' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  pointer-events: auto;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background-color: rgba(240, 244, 241, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(40, 40, 43, 0.08);
+}
+
+.actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.contactPill {
+  display: none;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-text);
+  border: 1px solid rgba(40, 40, 43, 0.14);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.2s ease;
+
+  @include respond-up($bp-md) {
+    display: inline-flex;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    background-color: #ffffff;
+  }
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.62rem 1.25rem;
+  border-radius: 999px;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  transition: transform 0.25s var(--ease-out-expo), opacity 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}

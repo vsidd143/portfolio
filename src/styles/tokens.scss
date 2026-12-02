@@ -1,0 +1,50 @@
+// Design Tokens — Inspired by the #f0f4f1 / #28282b minimalist palette
+$color-light: #f0f4f1;
+$color-dark: #28282b;
+$color-dark-elevated: #323236;
+$color-muted-dark: #5e6260;
+$color-muted-light: #a3a8a5;
+$color-border-light: rgba(40, 40, 43, 0.14);
+$color-border-dark: rgba(240, 244, 241, 0.16);
+$color-accent: #1d4ed8;
+$color-error: #b91c1c;
+$color-success: #15803d;
+
+// Breakpoints
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1536px;
+
+// Mixins
+@mixin respond-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin respond-down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}

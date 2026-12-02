@@ -1,0 +1,55 @@
+@use '../../styles/tokens' as *;
+
+.marqueeSection {
+  position: relative;
+  background-color: #131317;
+  color: #f0f4f1;
+  border-top: 1px solid rgba(240, 244, 241, 0.1);
+  border-bottom: 1px solid rgba(240, 244, 241, 0.1);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.wordItem {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.word {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: rgba(240, 244, 241, 0.92);
+  padding-inline: clamp(0.75rem, 1.8vw, 1.75rem);
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.sep {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+  color: rgba(240, 244, 241, 0.32);
+}

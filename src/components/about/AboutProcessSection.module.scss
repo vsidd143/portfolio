@@ -1,0 +1,184 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  background-color: var(--color-bg, #f0f4f1);
+  color: var(--color-text, #28282b);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  border-top: 1px solid rgba(40, 40, 43, 0.1);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @include respond-up($bp-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+  margin-bottom: 0.5rem;
+}
+
+.heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.lead {
+  max-width: 26rem;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--color-text-muted, #5e6260);
+  margin: 0;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.75rem;
+
+  @include respond-up($bp-md) {
+    padding-left: 0;
+    gap: 1.5rem;
+  }
+}
+
+.railTrack {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.35rem;
+  width: 2px;
+  background-color: rgba(40, 40, 43, 0.12);
+  overflow: hidden;
+
+  @include respond-up($bp-md) {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.railFill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-text, #28282b);
+  transform-origin: top center;
+}
+
+.stageRow {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.stageRowLeft .stageCard {
+  @include respond-up($bp-md) {
+    grid-column: 1;
+  }
+}
+
+.stageRowRight .stageCard {
+  @include respond-up($bp-md) {
+    grid-column: 2;
+  }
+}
+
+.stageCard {
+  width: 100%;
+  text-align: left;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  border-radius: 16px;
+  border: 1px solid rgba(40, 40, 43, 0.12);
+  background-color: rgba(255, 255, 255, 0.62);
+  color: var(--color-text, #28282b);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.28s ease, background-color 0.28s ease, transform 0.3s var(--ease-out-expo);
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(40, 40, 43, 0.34);
+    background-color: #ffffff;
+    transform: translateY(-2px);
+  }
+}
+
+.stageCardActive {
+  border-color: var(--color-text, #28282b);
+  background-color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+
+  .stageNum {
+    color: var(--color-accent, #1d4ed8);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stageNum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--color-text, #28282b);
+  transition: color 0.25s ease;
+}
+
+.stageTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+}
+
+.stageTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.stageSummary {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text-muted, #5e6260);
+  margin: 0;
+}

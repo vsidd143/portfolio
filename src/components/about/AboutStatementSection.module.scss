@@ -1,0 +1,122 @@
+@use '../../styles/tokens' as *;
+
+.section {
+  position: relative;
+  background-color: var(--color-bg, #f0f4f1);
+  color: var(--color-text, #28282b);
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  border-top: 1px solid rgba(40, 40, 43, 0.1);
+}
+
+.inner {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+}
+
+.statement {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 4.8vw, 4.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 68rem;
+  margin: 0;
+}
+
+.word {
+  display: inline;
+  transition: color 0.25s ease;
+}
+
+.wordLight {
+  font-weight: 400;
+  color: rgba(40, 40, 43, 0.85);
+}
+
+.wordBold {
+  font-weight: 700;
+  color: var(--color-text, #28282b);
+
+  @include hover-fine {
+    &:hover {
+      color: var(--color-accent, #1d4ed8);
+    }
+  }
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid rgba(40, 40, 43, 0.12);
+
+  @include respond-up($bp-md) {
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: start;
+  }
+}
+
+.introLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.introHeading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+}
+
+.metaValue {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--color-text, #28282b);
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.paragraph {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--color-text-muted, #5e6260);
+  margin: 0;
+  max-width: 40rem;
+}

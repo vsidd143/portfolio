@@ -1,0 +1,105 @@
+@use '../styles/tokens' as *;
+
+.hero {
+  min-height: 100dvh;
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 6vw, 5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 244, 241, 0.88) 0%,
+    rgba(240, 244, 241, 0.45) 55%,
+    rgba(240, 244, 241, 0.92) 100%
+  );
+}
+
+.container {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 11vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.heroLead {
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--color-text-muted);
+}
+
+.sectionLight {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionDark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--color-border-inverse);
+}
+
+.windowBand {
+  background-color: transparent;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @include respond-up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  border: 1px solid currentColor;
+  border-color: var(--color-border);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cardDark {
+  border: 1px solid var(--color-border-inverse);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.mutedInverse {
+  color: var(--color-text-muted-inverse);
+}

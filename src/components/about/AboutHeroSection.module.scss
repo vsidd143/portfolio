@@ -1,0 +1,72 @@
+@use '../../styles/tokens' as *;
+
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--color-bg, #f0f4f1);
+  color: var(--color-text, #28282b);
+  display: flex;
+  align-items: flex-end;
+  padding-top: clamp(6rem, 11vw, 8.5rem);
+  padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+  overflow: hidden;
+}
+
+/* Intentionally blank full-area neutral surface for future portrait photograph */
+.portraitPlaceholder {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  background: linear-gradient(160deg, #e5e9e6 0%, #d8deda 55%, #cfd6d1 100%);
+  z-index: 0;
+}
+
+.inner {
+  @include container;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #5e6260);
+}
+
+.headline {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(2.45rem, 6.8vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--color-text, #28282b);
+  max-width: 72rem;
+  margin: 0;
+}
+
+.line {
+  display: block;
+}
+
+.wordWrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.charMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.char {
+  display: inline-block;
+}
