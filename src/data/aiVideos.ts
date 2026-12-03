@@ -16,7 +16,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '01',
     title: 'AI Video 01',
     category: 'AI Generation',
-    description: '[PLACEHOLDER: Add a short description for AI Video 01.]',
+    description:
+      'Prompt-driven visual reel blending stylized lighting, depth, and atmospheric camera motion.',
     videoSrc: {
       value: '/videos/ai/video-01.mp4',
       isPlaceholder: false,
@@ -27,7 +28,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '02',
     title: 'AI Video 02',
     category: 'AI Motion',
-    description: '[PLACEHOLDER: Add a short description for AI Video 02.]',
+    description:
+      'Fluid frame-to-frame motion study crafted with generative video synthesis and smooth pacing.',
     videoSrc: {
       value: '/videos/ai/video-02.mp4',
       isPlaceholder: false,
@@ -38,7 +40,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '03',
     title: 'AI Video 03',
     category: 'AI Visuals',
-    description: '[PLACEHOLDER: Add a short description for AI Video 03.]',
+    description:
+      'High-contrast editorial visual sequence focused on texture, silhouette, and cinematic mood.',
     videoSrc: {
       value: '/videos/ai/video-03.mp4',
       isPlaceholder: false,
@@ -49,7 +52,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '04',
     title: 'AI Video 04',
     category: 'AI Storytelling',
-    description: '[PLACEHOLDER: Add a short description for AI Video 04.]',
+    description:
+      'Short-form narrative reel combining generative scenes with rhythmic cuts for social storytelling.',
     videoSrc: {
       value: '/videos/ai/video-04.mp4',
       isPlaceholder: false,
@@ -60,7 +64,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '05',
     title: 'AI Video 05',
     category: 'AI Concept',
-    description: '[PLACEHOLDER: Add a short description for AI Video 05.]',
+    description:
+      'Experimental concept piece exploring surreal transitions, framing, and digital art direction.',
     videoSrc: {
       value: '/videos/ai/video-05.mp4',
       isPlaceholder: false,
@@ -71,7 +76,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '06',
     title: 'AI Video 06',
     category: 'AI Production',
-    description: '[PLACEHOLDER: Add a short description for AI Video 06.]',
+    description:
+      'End-to-end AI-assisted reel produced for modern brand aesthetics and vertical-first playback.',
     videoSrc: {
       value: '/videos/ai/video-06.mp4',
       isPlaceholder: false,
@@ -82,7 +88,8 @@ export const aiVideosData: AiVideoItem[] = [
     index: '07',
     title: 'AI Video 07',
     category: 'AI Showcase',
-    description: '[PLACEHOLDER: Add a short description for AI Video 07.]',
+    description:
+      'Cinematic AI showcase highlighting dynamic color grading, motion coherence, and sound sync.',
     videoSrc: {
       value: '/videos/ai/video-07.mp4',
       isPlaceholder: false,
