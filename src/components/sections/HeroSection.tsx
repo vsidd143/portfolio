@@ -1,55 +1,53 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ensureGsapRegistered, gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useSmoothScroll } from '@/components/ui/SmoothScroll';
 import { profileData } from '@/data/profile';
 import styles from './HeroSection.module.scss';
 
-declare global {
-  interface Window {
-    initHeroParticles?: (container: HTMLElement) => { destroy: () => void };
-  }
-}
+const HEADLINE_SEGMENTS = [
+  { text: 'Designed', outlineDefault: false },
+  { text: 'to', outlineDefault: false },
+  { text: 'Stand', outlineDefault: true },
+  { text: 'Out', outlineDefault: false },
+];
 
 export function HeroSection() {
   const { scrollTo } = useSmoothScroll();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLDivElement>(null);
-  const particleContainerRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion) {
+      setRevealed(true);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setRevealed(true);
+    }, 120);
+
+    if (!sectionRef.current) {
+      return () => window.clearTimeout(timer);
+    }
+
     ensureGsapRegistered();
 
     const ctx = gsap.context(() => {
       if (headlineRef.current) {
         gsap.fromTo(
           headlineRef.current,
-          { y: 22, opacity: 0 },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.75,
-            delay: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          }
-        );
-      }
-
-      if (particleContainerRef.current) {
-        gsap.fromTo(
-          particleContainerRef.current,
-          { y: 26, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            delay: 0.18,
+            duration: 0.7,
+            delay: 0.05,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
@@ -64,7 +62,7 @@ export function HeroSection() {
             y: 0,
             opacity: 1,
             duration: 0.7,
-            delay: 0.34,
+            delay: 0.25,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
@@ -72,87 +70,58 @@ export function HeroSection() {
       }
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    const container = particleContainerRef.current;
-    if (!container) return;
-
-    let cancelled = false;
-    let instance: { destroy: () => void } | null = null;
-    let addedScript: HTMLScriptElement | null = null;
-
-    const mountParticles = () => {
-      if (cancelled || !window.initHeroParticles) return;
-      instance = window.initHeroParticles(container);
-    };
-
-    if (window.initHeroParticles) {
-      mountParticles();
-    } else {
-      const existing = document.querySelector<HTMLScriptElement>(
-        'script[data-hero-particles="true"]'
-      );
-      if (existing) {
-        existing.addEventListener('load', mountParticles, { once: true });
-      } else {
-        const script = document.createElement('script');
-        script.src = '/js/hero-particles.js';
-        script.async = true;
-        script.dataset.heroParticles = 'true';
-        script.addEventListener('load', mountParticles, { once: true });
-        document.body.appendChild(script);
-        addedScript = script;
-      }
-    }
-
     return () => {
-      cancelled = true;
-      if (addedScript) {
-        addedScript.removeEventListener('load', mountParticles);
-      }
-      instance?.destroy();
+      window.clearTimeout(timer);
+      ctx.revert();
     };
-  }, []);
+  }, [reducedMotion]);
 
   const openContact = () => {
     window.dispatchEvent(new CustomEvent('open-get-in-touch'));
   };
 
+  let runningLetterIdx = 0;
+
   return (
     <section id="hero" ref={sectionRef} className={styles.hero}>
-      <div ref={headlineRef} className={styles.headlineBand}>
-        <h1 className={styles.headline}>
-          Designed to <span className={styles.headlineOutline}>Stand</span> Out
+      <div ref={headlineRef} className={styles.headlineBand} data-no-fluid="true">
+        <h1 className={styles.headline} aria-label="Designed to Stand Out">
+          {HEADLINE_SEGMENTS.map((segment, segIdx) => (
+            <Fragment key={segment.text}>
+              <span className={styles.wordGroup} aria-hidden="true">
+                {segment.text.split('').map((char, charIdx) => {
+                  if (char === ' ') {
+                    return (
+                      <span key={`${segIdx}-${charIdx}`} className={styles.space}>
+                        {' '}
+                      </span>
+                    );
+                  }
+                  const delayMs = runningLetterIdx * 36;
+                  runningLetterIdx += 1;
+                  return (
+                    <span
+                      key={`${segIdx}-${charIdx}`}
+                      style={{ transitionDelay: `${delayMs}ms` }}
+                      className={`${styles.letter} ${
+                        segment.outlineDefault
+                          ? styles.letterOutline
+                          : styles.letterSolid
+                      } ${revealed ? styles.letterRevealed : ''}`}
+                    >
+                      {char}
+                    </span>
+                  );
+                })}
+              </span>
+              {segIdx < HEADLINE_SEGMENTS.length - 1 ? (
+                <span className={styles.space} aria-hidden="true">
+                  {' '}
+                </span>
+              ) : null}
+            </Fragment>
+          ))}
         </h1>
-      </div>
-
-      <div
-        ref={particleContainerRef}
-        data-hero-panel
-        className={styles.particleStage}
-        aria-label="Interactive 3D particle morphing showcase"
-      >
-        <div className={styles.particleOverlay} aria-hidden="true">
-          <span className={`${styles.cornerMark} ${styles.cornerTL}`} />
-          <span className={`${styles.cornerMark} ${styles.cornerTR}`} />
-          <span className={`${styles.cornerMark} ${styles.cornerBL}`} />
-          <span className={`${styles.cornerMark} ${styles.cornerBR}`} />
-
-          <div className={styles.particleTopBar}>
-            <span className={styles.particleCounter} data-hp-counter>
-              01 / 07
-            </span>
-            <span className={styles.particleLabel} data-hp-label>
-              WEBSITES
-            </span>
-          </div>
-
-          <div className={styles.particleProgressTrack}>
-            <div className={styles.particleProgressFill} data-hp-progress />
-          </div>
-        </div>
       </div>
 
       <div ref={footerRef} className={styles.footerBand}>

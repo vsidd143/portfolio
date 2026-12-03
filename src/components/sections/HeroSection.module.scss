@@ -6,138 +6,110 @@
   overflow: hidden;
   background-color: var(--color-bg);
   color: var(--color-text);
-  padding: calc(var(--header-height) + clamp(0.75rem, 2vw, 1.75rem))
+  padding: calc(var(--header-height) + clamp(2rem, 5vw, 4rem))
     clamp(1.25rem, 4vw, 3.5rem)
-    clamp(1.5rem, 3vw, 2.25rem);
+    clamp(1.75rem, 3.5vw, 2.5rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
 
 .headlineBand {
   position: relative;
   z-index: 2;
+  margin-block: auto;
   border-top: 1px solid rgba(40, 40, 43, 0.14);
   border-bottom: 1px solid rgba(40, 40, 43, 0.14);
-  padding-block: clamp(1.1rem, 2.4vw, 2rem);
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
 }
 
 .headline {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: clamp(2.35rem, 7.4vw, 6.85rem);
-  line-height: 0.96;
+  font-size: clamp(2.5rem, 7.8vw, 7.2rem);
+  line-height: 1.04;
   letter-spacing: -0.04em;
   color: var(--color-text);
   text-align: center;
   margin: 0;
+  user-select: none;
 }
 
-.headlineOutline {
+.wordGroup {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.space {
+  display: inline-block;
+  width: 0.24em;
+}
+
+.letter {
+  display: inline-block;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--color-text);
-  font-weight: 700;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 100% 210%;
+  background-position: 0% 0%;
+  transition:
+    background-position 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-text-stroke-color 0.3s ease;
+  will-change: transform, background-position;
+  cursor: default;
 
   @include respond-down($bp-sm) {
-    -webkit-text-stroke: 1px var(--color-text);
+    -webkit-text-stroke-width: 1px;
   }
 }
 
-.particleStage {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  width: 100%;
-  min-height: clamp(19rem, 46dvh, 34rem);
-  border-radius: 14px;
-  overflow: hidden;
-  background-color: #0d0d10;
-  border: 1px solid rgba(40, 40, 43, 0.22);
-  box-shadow: 0 22px 44px -24px rgba(40, 40, 43, 0.28);
-  cursor: crosshair;
-  touch-action: pan-y;
+.letterSolid {
+  background-image: linear-gradient(
+    to top,
+    var(--color-text) 50%,
+    transparent 50%
+  );
 }
 
-.particleOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(0.75rem, 1.5vw, 1.15rem);
+.letterOutline {
+  background-image: linear-gradient(
+    to top,
+    var(--color-text) 50%,
+    transparent 50%
+  );
 }
 
-.cornerMark {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-color: rgba(240, 244, 241, 0.38);
-  border-style: solid;
-  pointer-events: none;
+/* Staggered Stroke-to-Fill entrance for solid words */
+.letterSolid.letterRevealed {
+  background-position: 0% 100%;
 }
 
-.cornerTL {
-  top: 0.55rem;
-  left: 0.55rem;
-  border-width: 1px 0 0 1px;
-}
+/* Interactive per-letter hover + magnetic neighbor lift */
+@include hover-fine {
+  .letter {
+    &:hover {
+      transition-delay: 0ms !important;
+      transform: translateY(-7px) scale(1.06);
+    }
+  }
 
-.cornerTR {
-  top: 0.55rem;
-  right: 0.55rem;
-  border-width: 1px 1px 0 0;
-}
+  .letterSolid.letterRevealed:hover {
+    background-position: 0% 0%;
+  }
 
-.cornerBL {
-  bottom: 0.55rem;
-  left: 0.55rem;
-  border-width: 0 0 1px 1px;
-}
+  .letterOutline:hover {
+    background-position: 0% 100%;
+  }
 
-.cornerBR {
-  bottom: 0.55rem;
-  right: 0.55rem;
-  border-width: 0 1px 1px 0;
-}
-
-.particleTopBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-inline: 0.25rem;
-}
-
-.particleCounter,
-.particleLabel {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(240, 244, 241, 0.72);
-}
-
-.particleLabel {
-  color: rgba(240, 244, 241, 0.9);
-}
-
-.particleProgressTrack {
-  width: 100%;
-  height: 1.5px;
-  background-color: rgba(240, 244, 241, 0.14);
-  overflow: hidden;
-  border-radius: 999px;
-}
-
-.particleProgressFill {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-accent), #00e5ff);
-  transform-origin: left center;
-  transform: scaleX(0);
+  /* Neighboring letter subtle magnetic ripple */
+  .letter:has(+ .letter:hover),
+  .letter:hover + .letter {
+    transition-delay: 0ms !important;
+    transform: translateY(-3px);
+  }
 }
 
 .footerBand {
@@ -217,9 +189,13 @@
 }
 
 @include reduced-motion {
-  .panelCard,
-  .panelImg,
+  .letter,
   .scrollCue {
-    transition: none;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .letterSolid {
+    background-position: 0% 100%;
   }
 }

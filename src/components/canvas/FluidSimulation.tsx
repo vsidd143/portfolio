@@ -83,11 +83,26 @@ export default function FluidSimulation() {
       lastY = y;
     };
 
+    const isFluidBlocked = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('[data-no-fluid]'));
+
     const onPointerMove = (e: PointerEvent) => {
+      if (isFluidBlocked(e.target)) {
+        hasMoved = false;
+        canvas.style.opacity = '0';
+        return;
+      }
+      canvas.style.opacity = '0.72';
       injectAt(e.clientX, e.clientY);
     };
 
     const onTouchMove = (e: TouchEvent) => {
+      if (isFluidBlocked(e.target)) {
+        hasMoved = false;
+        canvas.style.opacity = '0';
+        return;
+      }
+      canvas.style.opacity = '0.72';
       const touch = e.touches[0];
       if (touch) {
         injectAt(touch.clientX, touch.clientY);
@@ -133,7 +148,7 @@ export default function FluidSimulation() {
     <canvas
       ref={canvasRef}
       className="layer-fluid-overlay"
-      style={{ opacity: 0.72 }}
+      style={{ opacity: 0.72, transition: 'opacity 0.22s ease' }}
       aria-hidden="true"
     />
   );
