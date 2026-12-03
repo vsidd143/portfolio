@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScroll';
 import { Preloader } from '@/components/ui/Preloader';
-import { CanvasLayers } from '@/components/layout/CanvasLayers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { getSiteUrl, isProductionUrlConfigured } from '@/lib/site';
@@ -75,8 +74,6 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <Preloader />
 
-          {/* Layer 1 (3D Background) & Layer 3 (Fluid Simulation Overlay) */}
-          <CanvasLayers />
           <div className="film-grain" aria-hidden="true" />
 
           {/* Layer 4 (Fixed Header) */}

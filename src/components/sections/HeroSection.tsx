@@ -84,7 +84,7 @@ export function HeroSection() {
 
   return (
     <section id="hero" ref={sectionRef} className={styles.hero}>
-      <div ref={headlineRef} className={styles.headlineBand} data-no-fluid="true">
+      <div ref={headlineRef} className={styles.headlineBand}>
         <h1 className={styles.headline} aria-label="Designed to Stand Out">
           {HEADLINE_SEGMENTS.map((segment, segIdx) => (
             <Fragment key={segment.text}>
