@@ -5,7 +5,7 @@ import { ServicesExplorer } from '@/components/services/ServicesExplorer';
 import { ServicesCta } from '@/components/services/ServicesCta';
 
 export const metadata: Metadata = {
-  title: 'Services — Siddharth Vishwakarma',
+  title: 'Services — Stephen Mailabathula',
   description:
     'Website development, e-commerce solutions, UI/UX & 3D web design, AI development, WhatsApp automation, business process automation, and maintenance.',
 };

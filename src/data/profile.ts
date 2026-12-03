@@ -1,9 +1,9 @@
 import type { ProfileData } from '@/types';
 
 export const profileData: ProfileData = {
-  name: 'Siddharth Vishwakarma',
-  firstName: 'Siddharth',
-  lastName: 'Vishwakarma',
+  name: 'Stephen Mailabathula',
+  firstName: 'Stephen',
+  lastName: 'Mailabathula',
   tagline:
     "Backed by years of experience, I design immersive digital spaces that strengthen your online presence. Let's work together to shape the future of digital interaction.",
   role: 'Web Developer & AI Automation Builder',
@@ -49,7 +49,7 @@ export const profileData: ProfileData = {
     summary:
       "Backed by years of experience, I design immersive digital spaces that strengthen your online presence. Let's work together to shape the future of digital interaction. Third-year B.Sc. Computer Science student with completed web projects (NOIR, Aarogya Dental) and capabilities spanning interactive 3D websites, e-commerce, and AI/WhatsApp workflow automation.",
     pdfUrl: {
-      value: '[PLACEHOLDER: /resume/Siddharth-Vishwakarma-Resume.pdf]',
+      value: '[PLACEHOLDER: /resume/Stephen-Mailabathula-Resume.pdf]',
       isPlaceholder: true,
     },
     lastUpdated: {
@@ -63,14 +63,14 @@ export const profileData: ProfileData = {
     ],
   },
   contactEmail: {
-    value: 'siddharthv459@gmail.com',
+    value: 'mailabathulastephen185@gmail.com',
     isPlaceholder: true,
   },
   socials: [
     {
       id: 'github',
       label: 'GitHub',
-      href: 'https://github.com/vsidd143',
+      href: 'https://github.com/mailabathulastephen185-cmyk',
       isPlaceholder: true,
     },
     {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScroll';
+import { CopyProtection } from '@/components/ui/CopyProtection';
 import { Preloader } from '@/components/ui/Preloader';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -30,9 +31,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = getSiteUrl();
-const siteTitle = 'Siddharth Vishwakarma — Creative Developer & Automation Builder';
+const siteTitle = 'Stephen Mailabathula — Creative Developer & Automation Builder';
 const siteDescription =
-  "Portfolio of Siddharth Vishwakarma, Backed by years of experience, I design immersive digital spaces that strengthen your online presence. Let's work together to shape the future of digital interaction.";
+  "Portfolio of Stephen Mailabathula, Backed by years of experience, I design immersive digital spaces that strengthen your online presence. Let's work together to shape the future of digital interaction.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: isProductionUrlConfigured() ? siteUrl : undefined,
-    siteName: 'Siddharth Vishwakarma',
+    siteName: 'Stephen Mailabathula',
     locale: 'en_US',
     type: 'website',
   },
@@ -72,6 +73,7 @@ export default function RootLayout({
     >
       <body>
         <SmoothScrollProvider>
+          <CopyProtection />
           <Preloader />
 
           <div className="film-grain" aria-hidden="true" />

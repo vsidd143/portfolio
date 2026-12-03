@@ -45,6 +45,31 @@ body {
   line-height: 1.6;
   overflow-x: clip;
   min-height: 100dvh;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+picture,
+video,
+svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 /* Three-phase layering helpers */
@@ -103,6 +128,23 @@ button {
 }
 
 ::selection {
+  background-color: transparent;
+  color: inherit;
+}
+
+::-moz-selection {
+  background-color: transparent;
+  color: inherit;
+}
+
+input::selection,
+textarea::selection {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+}
+
+input::-moz-selection,
+textarea::-moz-selection {
   background-color: var(--color-bg-dark);
   color: var(--color-text-inverse);
 }

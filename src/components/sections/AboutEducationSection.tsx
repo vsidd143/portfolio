@@ -145,8 +145,8 @@ export function AboutEducationSection() {
             <div ref={portraitTileRef} className={styles.portraitTile}>
               <Image
                 ref={portraitImgRef}
-                src="/images/profile/siddharth-portrait.jpg"
-                alt="Siddharth Vishwakarma"
+                src="/images/profile/stephen-portrait.jpg"
+                alt="Stephen Mailabathula"
                 width={768}
                 height={1024}
                 sizes="(max-width: 767px) 100vw, 44vw"

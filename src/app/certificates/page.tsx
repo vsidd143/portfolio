@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { CertificationsSection } from '@/components/certifications/CertificationsSection';
 
 export const metadata: Metadata = {
-  title: 'Certifications & Credentials — Siddharth Vishwakarma',
+  title: 'Certifications & Credentials — Stephen Mailabathula',
   description:
-    'Verified certifications, coursework, and technical credentials of Siddharth Vishwakarma.',
+    'Verified certifications, coursework, and technical credentials of Stephen Mailabathula.',
 };
 
 export default function CertificatesPage() {

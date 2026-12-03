@@ -260,7 +260,7 @@ export function ContactSection() {
               </button>
             </MagneticButton>
             <a
-              href="https://wa.me/918483950260"
+              href="https://wa.me/919004877469"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsappBtn}

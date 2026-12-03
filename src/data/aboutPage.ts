@@ -20,7 +20,7 @@ export interface AboutWorkflowStep {
 
 export const aboutPageData = {
   hero: {
-    eyebrow: 'About · Siddharth Vishwakarma',
+    eyebrow: 'About · Stephen Mailabathula',
     lines: [
       'Creating digital',
       'experiences through',

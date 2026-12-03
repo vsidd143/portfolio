@@ -7,9 +7,9 @@ import { AboutWorkflowSection } from '@/components/about/AboutWorkflowSection';
 import { AboutContactCtaSection } from '@/components/about/AboutContactCtaSection';
 
 export const metadata: Metadata = {
-  title: 'About — Siddharth Vishwakarma',
+  title: 'About — Stephen Mailabathula',
   description:
-    'About Siddharth Vishwakarma — Front-end developer based in Mumbai building interactive web experiences, 3D interfaces, SEO strategy, and AI workflow automation.',
+    'About Stephen Mailabathula — Front-end developer based in Mumbai building interactive web experiences, 3D interfaces, SEO strategy, and AI workflow automation.',
 };
 
 export default function AboutPage() {

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Siddharth Vishwakarma — Creative Developer & Automation Builder';
+export const alt = 'Stephen Mailabathula — Creative Developer & Automation Builder';
 export const size = {
   width: 1200,
   height: 630,
@@ -35,13 +35,13 @@ export default function OpenGraphImage() {
             fontFamily: 'sans-serif',
           }}
         >
-          <span>SV · PORTFOLIO</span>
+          <span>SM · PORTFOLIO</span>
           <span>B.SC. COMPUTER SCIENCE (THIRD YEAR)</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ fontSize: 88, lineHeight: 1.0, fontWeight: 400 }}>
-            Siddharth Vishwakarma
+            Stephen Mailabathula
           </div>
           <div
             style={{

@@ -3,9 +3,9 @@ import { AiVideosCarousel } from '@/components/aivideos/AiVideosCarousel';
 import { AiVideosCtaSection } from '@/components/aivideos/AiVideosCtaSection';
 
 export const metadata: Metadata = {
-  title: 'AI Videos — Siddharth Vishwakarma',
+  title: 'AI Videos — Stephen Mailabathula',
   description:
-    'Horizontal center-focused AI video showcase by Siddharth Vishwakarma.',
+    'Horizontal center-focused AI video showcase by Stephen Mailabathula.',
 };
 
 export default function AiVideosPage() {

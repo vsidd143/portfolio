@@ -30,10 +30,10 @@ export const certificatesData: CertificateEntry[] = [
     description:
       'Completed the Cloud Computing AI-powered, gamified learning program delivered by edQuest in academic collaboration with VIVA College.',
     skills: ['Cloud Architecture', 'Virtualization', 'Deployment Models', 'Cloud Services'],
-    credentialId: 'VIVACODERS-PKKFKLGK',
+    credentialId: 'VIVACODERS-YNVEFTJC',
     imageSrc: '/images/certificates/cloud-computing.png',
     imageAlt:
-      'VIVA Industry Ready Cloud Computing certificate awarded to Siddharth Vishwakarma by edQuest and VIVA College',
+      'VIVA Industry Ready Cloud Computing certificate awarded to Stephen Mailabathula by edQuest and VIVA College',
   },
   {
     id: 'viva-artificial-intelligence',
@@ -44,10 +44,10 @@ export const certificatesData: CertificateEntry[] = [
     description:
       'Completed the Artificial Intelligence AI-powered, gamified learning program delivered by edQuest in academic collaboration with VIVA College.',
     skills: ['AI Fundamentals', 'Machine Learning', 'Prompt Engineering', 'Applied AI'],
-    credentialId: 'VIVACODERS-LPAIGPLM',
+    credentialId: 'VIVACODERS-AGVVWVVZ',
     imageSrc: '/images/certificates/artificial-intelligence.png',
     imageAlt:
-      'VIVA Industry Ready Artificial Intelligence certificate awarded to Siddharth Vishwakarma by edQuest and VIVA College',
+      'VIVA Industry Ready Artificial Intelligence certificate awarded to Stephen Mailabathula by edQuest and VIVA College',
   },
   {
     id: 'viva-cyber-security',
@@ -58,9 +58,9 @@ export const certificatesData: CertificateEntry[] = [
     description:
       'Completed the Cyber & Information Security AI-powered, gamified learning program delivered by edQuest in academic collaboration with VIVA College.',
     skills: ['Network Security', 'Threat Awareness', 'Data Protection', 'Cyber Hygiene'],
-    credentialId: 'VIVACODERS-JUTZGDXD',
+    credentialId: 'VIVACODERS-SFGGSKFW',
     imageSrc: '/images/certificates/cyber-information-security.png',
     imageAlt:
-      'VIVA Industry Ready Cyber & Information Security certificate awarded to Siddharth Vishwakarma by edQuest and VIVA College',
+      'VIVA Industry Ready Cyber & Information Security certificate awarded to Stephen Mailabathula by edQuest and VIVA College',
   },
 ];

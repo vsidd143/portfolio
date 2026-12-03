@@ -90,9 +90,9 @@ export function Header() {
             href="#hero"
             className={styles.brand}
             onClick={(e) => handleNavClick(e, '#hero')}
-            aria-label="Siddharth Vishwakarma — Back to top"
+            aria-label="Stephen Mailabathula — Back to top"
           >
-            Siddharth
+            Stephen
           </a>
 
           <div className={styles.actions}>
