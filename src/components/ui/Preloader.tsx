@@ -58,12 +58,10 @@ export function Preloader() {
     <div ref={rootRef} className={styles.preloader} aria-hidden="true">
       <div className={styles.top}>
         <span>Portfolio</span>
-        <span>3D · Web · Automation</span>
       </div>
 
       <div className={styles.center}>
         <span className={styles.name}>{profileData.name}</span>
-        <span className={styles.role}>{profileData.tagline}</span>
       </div>
 
       <div className={styles.bottom}>
