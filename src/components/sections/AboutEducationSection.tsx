@@ -17,12 +17,26 @@ const BIO_TEXT =
   'I’m a passionate front-end developer based in Mumbai with a strong eye for design. Dedicated to crafting seamless user experiences, I specialize in bringing web applications to life using clean, efficient code.';
 const BIO_WORDS = BIO_TEXT.split(' ');
 
+const ROLE_HEADING = 'Developer & Technology Enthusiast';
+const ROLE_HEADING_WORDS = ROLE_HEADING.split(' ');
+
+const SPECIALIZATION_TEXT =
+  'Building Modern Websites & Intelligent Automation Systems';
+const SPECIALIZATION_WORDS = SPECIALIZATION_TEXT.split(' ');
+
+const DEGREE_TEXT = 'Bachelor of Science in Computer Science';
+const DEGREE_WORDS = DEGREE_TEXT.split(' ');
+
+const YEAR_TEXT = 'Third-Year Undergraduate Student';
+const YEAR_WORDS = YEAR_TEXT.split(' ');
+
 export function AboutEducationSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const portraitTileRef = useRef<HTMLDivElement>(null);
   const portraitImgRef = useRef<HTMLImageElement>(null);
   const bioRef = useRef<HTMLParagraphElement>(null);
+  const detailsRef = useRef<HTMLDivElement>(null);
   const quoteRef = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -91,9 +105,10 @@ export function AboutEducationSection() {
         );
       }
 
-      // Word-by-word masked reveals (bio below portrait & centered right-column quote)
-      const maskedBlocks: Array<{ container: HTMLParagraphElement | null; selector: string }> = [
+      // Word-by-word masked reveals (bio below portrait, right-column credentials & quote)
+      const maskedBlocks: Array<{ container: HTMLElement | null; selector: string }> = [
         { container: bioRef.current, selector: '[data-bio-word]' },
+        { container: detailsRef.current, selector: '[data-about-word]' },
         { container: quoteRef.current, selector: '[data-quote-word]' },
       ];
 
@@ -180,8 +195,67 @@ export function AboutEducationSection() {
             </div>
           </div>
 
-          {/* Right Column: Centered Editorial Masked Quote */}
+          {/* Right Column: Developer Credentials & Masked Quote */}
           <div className={styles.detailsCol}>
+            <div ref={detailsRef} className={styles.credentialsBlock}>
+              <h3 className={styles.roleHeading} aria-label={ROLE_HEADING}>
+                {ROLE_HEADING_WORDS.map((word, index) => (
+                  <span key={`${word}-${index}`} className={styles.quoteWordGroup} aria-hidden="true">
+                    <span className={styles.quoteMask}>
+                      <span data-about-word className={styles.quoteWord}>
+                        {word}
+                      </span>
+                    </span>
+                    {index < ROLE_HEADING_WORDS.length - 1 ? ' ' : ''}
+                  </span>
+                ))}
+              </h3>
+
+              <div className={styles.credentialGroup}>
+                <span className={styles.tileLabel}>Specialization</span>
+                <p className={styles.credentialValue} aria-label={SPECIALIZATION_TEXT}>
+                  {SPECIALIZATION_WORDS.map((word, index) => (
+                    <span key={`${word}-${index}`} className={styles.quoteWordGroup} aria-hidden="true">
+                      <span className={styles.quoteMask}>
+                        <span data-about-word className={styles.quoteWord}>
+                          {word}
+                        </span>
+                      </span>
+                      {index < SPECIALIZATION_WORDS.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
+                </p>
+              </div>
+
+              <div className={styles.credentialGroup}>
+                <span className={styles.tileLabel}>Academic Background</span>
+                <p className={styles.credentialValue} aria-label={DEGREE_TEXT}>
+                  {DEGREE_WORDS.map((word, index) => (
+                    <span key={`${word}-${index}`} className={styles.quoteWordGroup} aria-hidden="true">
+                      <span className={styles.quoteMask}>
+                        <span data-about-word className={styles.quoteWord}>
+                          {word}
+                        </span>
+                      </span>
+                      {index < DEGREE_WORDS.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
+                </p>
+                <p className={styles.credentialSub} aria-label={YEAR_TEXT}>
+                  {YEAR_WORDS.map((word, index) => (
+                    <span key={`${word}-${index}`} className={styles.quoteWordGroup} aria-hidden="true">
+                      <span className={styles.quoteMask}>
+                        <span data-about-word className={styles.quoteWord}>
+                          {word}
+                        </span>
+                      </span>
+                      {index < YEAR_WORDS.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
+
             <blockquote className={styles.editorialQuoteWrap}>
               <p ref={quoteRef} className={styles.editorialQuote} aria-label={EDITORIAL_QUOTE}>
                 {EDITORIAL_QUOTE_WORDS.map((word, index) => (

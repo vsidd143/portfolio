@@ -20,6 +20,7 @@ interface GetInTouchDrawerProps {
 export function GetInTouchDrawer({ isOpen, onClose }: GetInTouchDrawerProps) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const scrollBarRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const hasMountedRef = useRef(false);
   const reducedMotion = useReducedMotion();
@@ -212,7 +213,22 @@ export function GetInTouchDrawer({ isOpen, onClose }: GetInTouchDrawerProps) {
     >
       <div ref={backdropRef} className={styles.backdrop} onClick={onClose} />
 
-      <div ref={panelRef} className={styles.panel}>
+      <div
+        ref={panelRef}
+        className={styles.panel}
+        data-lenis-prevent
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const maxScroll = el.scrollHeight - el.clientHeight;
+          if (scrollBarRef.current) {
+            const pct = maxScroll > 0 ? Math.min(1, el.scrollTop / maxScroll) : 0;
+            scrollBarRef.current.style.transform = `scaleX(${pct})`;
+          }
+        }}
+      >
+        <div className={styles.scrollProgressTrack} aria-hidden="true">
+          <div ref={scrollBarRef} className={styles.scrollProgressFill} />
+        </div>
         <div className={styles.inner}>
           <div className={styles.topBar} data-drawer-item>
             <div>

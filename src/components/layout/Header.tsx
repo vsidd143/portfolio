@@ -15,12 +15,12 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { id: 'home', label: 'Home', href: '/' },
   { id: 'about', label: 'About me', href: '/about' },
   { id: 'projects', label: 'Projects', href: '/projects' },
   { id: 'services', label: 'Services', href: '/services' },
-  { id: 'ai-videos', label: 'AI Videos', href: '/ai-videos' },
+  { id: 'ai-videos', label: 'AI ADS Videos', href: '/ai-videos' },
   { id: 'certificates', label: 'Certificates', href: '/certificates' },
-
 ];
 
 export function Header() {
@@ -119,7 +119,12 @@ export function Header() {
                 aria-controls="mobile-navigation-overlay"
                 aria-label="Open navigation menu"
               >
-                Menu
+                <span className={styles.menuLabel}>Menu</span>
+                <span className={styles.hamburgerIcon} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
               </button>
             </MagneticButton>
           </div>

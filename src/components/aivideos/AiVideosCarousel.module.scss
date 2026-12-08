@@ -3,32 +3,154 @@
 .section {
   position: relative;
   min-height: 100dvh;
-  background-color: #0d0d10;
-  color: #f0f4f1;
-  padding-top: clamp(6.5rem, 10vw, 8.5rem);
-  padding-bottom: clamp(4rem, 7vw, 6rem);
+  background-color: #050505;
+  color: #f5f3ee;
+  padding-top: calc(var(--header-height) + clamp(1.5rem, 3.5vw, 2.75rem));
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  justify-content: space-between;
+  gap: clamp(1.25rem, 2.8vw, 2.25rem);
   overflow: hidden;
+}
+
+/* Luxury Gold & Black Chrome 3D Environment */
+.backdropEnv {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 48% at 50% 48%, rgba(214, 184, 120, 0.09) 0%, rgba(16, 16, 16, 0.35) 52%, transparent 78%),
+    radial-gradient(ellipse 45% 32% at 50% 88%, rgba(197, 164, 109, 0.1) 0%, transparent 70%);
+}
+
+.orbitalSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Partially visible large metallic spheres in corners */
+.sphereTopLeft {
+  position: absolute;
+  top: -8%;
+  left: -6%;
+  width: clamp(13rem, 24vw, 23rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 72% 68%,
+    rgba(242, 223, 173, 0.52) 0%,
+    rgba(197, 164, 109, 0.24) 24%,
+    #141310 56%,
+    #050505 88%
+  );
+  box-shadow:
+    inset -12px -14px 36px rgba(214, 184, 120, 0.28),
+    0 0 60px -15px rgba(214, 184, 120, 0.18);
+}
+
+.sphereBottomRight {
+  position: absolute;
+  bottom: -6%;
+  right: -5%;
+  width: clamp(9rem, 16vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle at 28% 30%,
+    rgba(242, 223, 173, 0.48) 0%,
+    rgba(168, 138, 80, 0.22) 28%,
+    #12110e 60%,
+    #050505 90%
+  );
+  box-shadow:
+    inset 8px 10px 26px rgba(214, 184, 120, 0.22),
+    0 0 44px -10px rgba(197, 164, 109, 0.16);
+}
+
+/* Small floating chrome/gold spheres */
+.miniSphereLeft,
+.miniSphereRight {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f2dfad 0%,
+    #c5a46d 24%,
+    #252119 58%,
+    #080808 100%
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.75),
+    0 0 18px -4px rgba(214, 184, 120, 0.32);
+
+  @include respond-down($bp-md) {
+    display: none;
+  }
+}
+
+.miniSphereLeft {
+  top: 29%;
+  left: 11%;
+  width: clamp(2rem, 3.2vw, 3rem);
+  aspect-ratio: 1;
+}
+
+.miniSphereRight {
+  top: 28%;
+  right: 6%;
+  width: clamp(2.8rem, 4.4vw, 4.2rem);
+  aspect-ratio: 1;
+}
+
+/* Subtle curved 3D wave surface near bottom */
+.bottomWave {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -4%;
+  height: clamp(7rem, 16dvh, 11rem);
+  pointer-events: none;
+  z-index: 1;
+  border-top: 1px solid rgba(214, 184, 120, 0.18);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(
+    ellipse 80% 90% at 50% 0%,
+    rgba(214, 184, 120, 0.12) 0%,
+    rgba(16, 16, 16, 0.92) 45%,
+    #050505 100%
+  );
 }
 
 .header {
   @include container;
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .title {
   font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  font-size: clamp(2.25rem, 4.6vw, 3.85rem);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.03em;
+  color: #f5f3ee;
   margin: 0;
 
   strong {
@@ -37,21 +159,32 @@
 }
 
 .subtitle {
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.88rem, 1.08vw, 1rem);
   line-height: 1.5;
-  color: rgba(240, 244, 241, 0.62);
+  color: rgba(245, 243, 238, 0.66);
   margin: 0;
 }
 
-.stage {
-  --spread: 86%;
+/* Stage & 3-Card Composition */
+.stageOuter {
+  @include container;
   position: relative;
-  width: 100%;
-  min-height: clamp(27rem, 64dvh, 44rem);
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 0.75rem;
+}
+
+.stage {
+  --spread: 82%;
+
+  position: relative;
+  width: 100%;
+  min-height: clamp(24rem, 56dvh, 36rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
@@ -61,7 +194,7 @@
   }
 
   @include respond-up($bp-lg) {
-    --spread: 112%;
+    --spread: 114%;
   }
 
   &:active {
@@ -69,13 +202,45 @@
   }
 }
 
+/* Subtle dark glass backing silhouettes behind side cards */
+.backingSilhouettes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+
+  @include respond-down($bp-md) {
+    display: none;
+  }
+}
+
+.backingLeft,
+.backingRight {
+  position: absolute;
+  width: min(26vw, 16rem);
+  aspect-ratio: 9 / 15.5;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(24, 22, 18, 0.86) 0%, rgba(10, 10, 10, 0.95) 100%);
+  border: 1px solid rgba(214, 184, 120, 0.1);
+}
+
+.backingLeft {
+  transform: translateX(-142%) rotateY(18deg) rotateZ(-4deg) scale(0.76);
+}
+
+.backingRight {
+  transform: translateX(142%) rotateY(-18deg) rotateZ(4deg) scale(0.76);
+}
+
 .card {
   position: absolute;
-  width: min(62vw, 22rem);
+  width: min(56vw, 15.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
   transition:
     transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.55s ease,
@@ -83,18 +248,17 @@
   will-change: transform, opacity;
 
   @include respond-up($bp-sm) {
-    width: min(46vw, 22rem);
+    width: min(40vw, 16.5rem);
   }
 
   @include respond-up($bp-lg) {
-    width: min(32vw, 23.5rem);
-    gap: 1rem;
+    width: min(24vw, 18.5rem);
   }
 }
 
 .cardSide {
   cursor: pointer;
-  filter: brightness(0.82);
+  filter: brightness(0.84);
 
   &:hover {
     filter: brightness(1);
@@ -107,91 +271,150 @@
 
 .videoFrame {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   border-radius: 18px;
   overflow: hidden;
-  background-color: #141418;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  background-color: #101010;
+  border: 1px solid rgba(214, 184, 120, 0.36);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.78),
+    0 0 26px -10px rgba(214, 184, 120, 0.25);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 
-  &:hover .videoControls,
-  &:focus-within .videoControls {
+  .cardCenter & {
+    border-color: rgba(242, 223, 173, 0.72);
+    box-shadow:
+      0 32px 68px rgba(0, 0, 0, 0.88),
+      0 0 38px -10px rgba(214, 184, 120, 0.45),
+      inset 0 0 18px rgba(242, 223, 173, 0.14);
+  }
+
+  &:hover .hoverControls,
+  &:focus-within .hoverControls {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
 }
 
-.controlsTouchOpen .videoControls {
+.controlsTouchOpen .hoverControls {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
 .videoEl {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: clamp(17rem, 48dvh, 32rem);
+}
 
-  @include respond-up($bp-md) {
-    max-height: clamp(20rem, 50dvh, 34rem);
+.cardShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.22) 0%,
+    transparent 30%,
+    transparent 65%,
+    rgba(5, 5, 5, 0.82) 100%
+  );
+}
+
+/* Centered Play/Pause button */
+.centerPlayBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: clamp(2.4rem, 3.6vw, 3.1rem);
+  height: clamp(2.4rem, 3.6vw, 3.1rem);
+  border-radius: 50%;
+  border: 1px solid rgba(242, 223, 173, 0.48);
+  background-color: rgba(16, 16, 16, 0.6);
+  backdrop-filter: blur(8px);
+  color: #f5f3ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  &[data-playing='true'] {
+    opacity: 0;
+  }
+
+  .videoFrame:hover &,
+  .controlsTouchOpen & {
+    opacity: 1;
+  }
+
+  @include hover-fine {
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      background-color: rgba(214, 184, 120, 0.24);
+      border-color: #f2dfad;
+    }
   }
 }
 
-.placeholderBox {
-  width: min(74vw, 21rem);
-  aspect-ratio: 9 / 16;
+/* Bottom card HUD: timestamp, mute control & gold progress bar */
+.cardHud {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.7rem;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 1.5rem;
-  text-align: center;
+  gap: 0.4rem;
 }
 
-.placeholderIdx {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  line-height: 1;
-  color: rgba(240, 244, 241, 0.82);
-}
-
-.placeholderLabel {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(240, 244, 241, 0.5);
-}
-
-.videoControls {
-  position: absolute;
-  bottom: 0.85rem;
-  right: 0.85rem;
+.hudTop {
   display: flex;
-  gap: 0.45rem;
-  z-index: 3;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.timeLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: rgba(245, 243, 238, 0.86);
+  pointer-events: none;
+}
+
+.hoverControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(4px);
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .ctrlPill {
-  padding: 0.38rem 0.85rem;
+  padding: 0.24rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid rgba(240, 244, 241, 0.28);
-  background-color: rgba(13, 13, 16, 0.72);
+  border: 1px solid rgba(214, 184, 120, 0.38);
+  background-color: rgba(16, 16, 16, 0.78);
   backdrop-filter: blur(8px);
-  color: #f0f4f1;
+  color: #f5f3ee;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.58rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -199,8 +422,116 @@
 
   &:hover,
   &:focus-visible {
-    background-color: #f0f4f1;
-    color: #0d0d10;
+    background-color: #d6b878;
+    color: #050505;
+  }
+}
+
+.progressTrack {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background-color: rgba(245, 243, 238, 0.2);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #806437 0%, #d6b878 65%, #f2dfad 100%);
+  transition: width 0.18s linear;
+}
+
+/* Circular Prev / Next Navigation Buttons */
+.navCircle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: clamp(2.35rem, 3.4vw, 2.85rem);
+  height: clamp(2.35rem, 3.4vw, 2.85rem);
+  border-radius: 50%;
+  border: 1px solid rgba(214, 184, 120, 0.42);
+  background-color: rgba(16, 16, 16, 0.72);
+  backdrop-filter: blur(10px);
+  color: #f5f3ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+
+  @include hover-fine {
+    &:hover {
+      background-color: #d6b878;
+      border-color: #f2dfad;
+      color: #050505;
+      transform: translateY(-50%) scale(1.06);
+    }
+  }
+}
+
+.navPrev {
+  left: 0.25rem;
+
+  @include respond-up($bp-md) {
+    left: 1rem;
+  }
+}
+
+.navNext {
+  right: 0.25rem;
+
+  @include respond-up($bp-md) {
+    right: 1rem;
+  }
+}
+
+/* Counter & Active Reel Caption */
+.bottomSection {
+  @include container;
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.counterRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 18rem;
+}
+
+.counterLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 184, 120, 0.48) 50%,
+    transparent 100%
+  );
+}
+
+.counterText {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #f5f3ee;
+
+  span {
+    color: rgba(245, 243, 238, 0.46);
   }
 }
 
@@ -209,30 +540,76 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.3rem;
-  padding-inline: 0.5rem;
-}
-
-.cardCategory {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(240, 244, 241, 0.52);
+  gap: 0.25rem;
 }
 
 .cardTitle {
   font-family: var(--font-sans);
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: #f5f3ee;
   margin: 0;
 }
 
 .cardDesc {
   font-size: 0.86rem;
   line-height: 1.5;
-  color: rgba(240, 244, 241, 0.64);
-  max-width: 26rem;
-  margin: 0.1rem 0 0;
+  color: rgba(245, 243, 238, 0.64);
+  max-width: 28rem;
+  margin: 0;
+}
+
+/* Minimal Scroll Indicator at Bottom-Left */
+.scrollCueBtn {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 4rem);
+  bottom: clamp(1.5rem, 3vw, 2.25rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(245, 243, 238, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: #f2dfad;
+  }
+
+  @include respond-down($bp-md) {
+    display: none;
+  }
+}
+
+.scrollLine {
+  position: relative;
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(180deg, rgba(214, 184, 120, 0.75), rgba(214, 184, 120, 0.1));
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #f2dfad;
+  }
+}
+
+@include reduced-motion {
+  .card,
+  .videoFrame,
+  .centerPlayBtn,
+  .navCircle,
+  .progressFill {
+    transition: none;
+  }
 }
